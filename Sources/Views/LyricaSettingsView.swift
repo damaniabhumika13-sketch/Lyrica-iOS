@@ -169,7 +169,7 @@ struct LyricaSettingsView: View {
         NavigationStack {
             VStack(spacing: 16) {
                 Text("Current Tier: \(access.tier.badgeTitle)")
-                    .font(.system(size: 15, weight: .extrabold))
+                    .font(.system(size: 15, weight: .heavy))
                     .foregroundColor(access.tier.badgeColor)
                 TextField("Enter access code...", text: $codeInput)
                     .textInputAutocapitalization(.characters)
@@ -184,7 +184,7 @@ struct LyricaSettingsView: View {
                     if result.0 { codeInput = "" }
                 } label: {
                     Text("Redeem Code")
-                        .font(.system(size: 15, weight: .extrabold))
+                        .font(.system(size: 15, weight: .heavy))
                         .foregroundColor(.black)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 13)
