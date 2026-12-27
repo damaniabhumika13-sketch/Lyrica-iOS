@@ -57,7 +57,7 @@ struct LyricaGenreQuizView: View {
                     }
                 } label: {
                     Text(step < 2 ? "Next" : "Finish & Launch")
-                        .font(.system(size: 15, weight: .extrabold))
+                        .font(.system(size: 15, weight: .heavy))
                         .foregroundColor(.black)
                         .frame(maxWidth: .infinity)
                         .frame(height: 50)
