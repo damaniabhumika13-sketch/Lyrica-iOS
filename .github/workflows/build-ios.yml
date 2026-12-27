@@ -1,0 +1,49 @@
+name: Build LYRICA iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project & Build Unsigned IPA
+        run: |
+          if [ -f "Lyrica-iOS/project.yml" ]; then
+            cd Lyrica-iOS
+          fi
+          xcodegen generate
+          xcodebuild \
+            -project Lyrica.xcodeproj \
+            -scheme Lyrica \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/Lyrica.app"
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/Lyrica.app
+          cd build
+          zip -r -y Lyrica-iOS.ipa Payload
+          ls -lh Lyrica-iOS.ipa
+
+      - name: Upload Lyrica-iOS.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lyrica-iOS-ipa
+          path: |
+            Lyrica-iOS/build/Lyrica-iOS.ipa
+            build/Lyrica-iOS.ipa
+          if-no-files-found: error
