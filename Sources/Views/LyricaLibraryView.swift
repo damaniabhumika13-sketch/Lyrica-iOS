@@ -46,7 +46,7 @@ struct LyricaLibraryView: View {
                 }
 
                 Text("Your Playlists")
-                    .font(.system(size: 18, weight: .extrabold))
+                    .font(.system(size: 18, weight: .heavy))
                     .foregroundColor(.white)
 
                 ForEach(access.playlists) { playlist in
@@ -55,7 +55,7 @@ struct LyricaLibraryView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 6) {
                                     Text(playlist.name)
-                                        .font(.system(size: 16, weight: .extrabold))
+                                        .font(.system(size: 16, weight: .heavy))
                                         .foregroundColor(.white)
                                     if playlist.createdByNirav {
                                         Text("NIRAV")
