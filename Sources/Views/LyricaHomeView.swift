@@ -15,7 +15,7 @@ struct LyricaHomeView: View {
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Featured Lyric Worlds")
-                        .font(.system(size: 18, weight: .extrabold))
+                        .font(.system(size: 18, weight: .heavy))
                         .foregroundColor(.white)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
@@ -61,7 +61,7 @@ struct LyricaHomeView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
                         Text("Tuned For Your Taste")
-                            .font(.system(size: 18, weight: .extrabold))
+                            .font(.system(size: 18, weight: .heavy))
                             .foregroundColor(.white)
                         Spacer()
                         if isLoading {
@@ -132,7 +132,7 @@ struct LyricaHomeView: View {
                     audio.showVoidMode = true
                 } label: {
                     Text("Open Void Mode")
-                        .font(.system(size: 13, weight: .extrabold))
+                        .font(.system(size: 13, weight: .heavy))
                         .foregroundColor(.black)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 9)
