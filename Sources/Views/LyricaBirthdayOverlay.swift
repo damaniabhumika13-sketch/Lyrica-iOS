@@ -142,7 +142,7 @@ struct LyricaBirthdayOverlay: View {
                         onDismiss()
                     } label: {
                         Text("Celebrate! 🎉")
-                            .font(.system(size: 15, weight: .extrabold))
+                            .font(.system(size: 15, weight: .heavy))
                             .foregroundColor(.black)
                             .frame(maxWidth: .infinity)
                             .frame(height: 48)
