@@ -91,7 +91,7 @@ struct LyricaNiravOverlay: View {
                             }
                         } label: {
                             Text(tutorialStep < tutorialSlides.count - 1 ? "Next Tip" : "Got It!")
-                                .font(.system(size: 13, weight: .extrabold))
+                                .font(.system(size: 13, weight: .heavy))
                                 .foregroundColor(.black)
                                 .padding(.horizontal, 20)
                                 .padding(.vertical, 9)
@@ -109,7 +109,7 @@ struct LyricaNiravOverlay: View {
                             .foregroundColor(.white)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                         Button("Ask") { handleQuestion() }
-                            .font(.system(size: 13, weight: .extrabold))
+                            .font(.system(size: 13, weight: .heavy))
                             .foregroundColor(.black)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 10)
